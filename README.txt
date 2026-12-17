@@ -1,16 +1,10 @@
-KANJI 2000 – ỨNG DỤNG HỌC KANJI (dùng cá nhân)
+KANJI 2000 – BẢN KIỂU MEMRISE (dùng cá nhân)
 
-CÁCH MỞ
-1) Máy tính: giải nén, nhấp đúp vào index.html (Chrome/Edge/Safari). Tiến độ tự lưu trong trình duyệt.
-2) Điện thoại (cùng Wi-Fi): trên máy tính mở thư mục này trong Terminal và chạy
-      python3 -m http.server 8000
-   rồi mở http://<IP-máy-tính>:8000 trên điện thoại, chọn "Thêm vào màn hình chính" để dùng như app (có thể dùng offline).
+CÁCH ĐƯA LÊN GITHUB: upload TẤT CẢ file trong thư mục này (index.html, data.js, sw.js, manifest.json, các icon-*.png) vào cùng một thư mục của repo. Chờ tab Actions xanh rồi mở app; nếu vẫn thấy bản cũ, trên điện thoại hãy tải lại trang 1-2 lần.
+Tiến độ cũ (bản trước) được tự động chuyển sang: mỗi chữ đã học trở thành "hạt giống" trở lên.
 
-TÍNH NĂNG
-- Học thẻ: ôn lặp lại ngắt quãng (Quên / Khó / Nhớ / Dễ). Mặt sau có âm Hán Việt, nghĩa/từ ghép, nghĩa tiếng Anh, âm On/Kun, bộ, số nét, nhóm nghĩa.
-- Trắc nghiệm: chữ -> nghĩa, nghĩa -> chữ, chữ -> cách đọc, chữ -> âm Hán Việt.
-- Gõ Hán Việt: nhìn chữ, gõ âm Hán Việt (chấp nhận gõ không dấu).
-- Danh sách: tìm kiếm, lọc theo lớp (1-6, S) và nhóm nghĩa; có nút "Chỉ học nhóm này".
-- Cài đặt: số chữ mới/ngày, thứ tự học (theo lớp / số nét / nhóm nghĩa), xuất/nhập tiến độ.
-Nghe phát âm dùng giọng đọc tiếng Nhật có sẵn của thiết bị (nếu máy không có thì sẽ im lặng).
-Phím tắt (máy tính): Space = hiện đáp án, 1-4 = chấm Quên/Khó/Nhớ/Dễ.
+CÁCH HỌC
+- Mỗi bài có ~5 chữ: xem từng chữ (nghĩa, Hán Việt, On/Kun) rồi làm bài kiểm tra liên tục. Mỗi chữ phải đúng 3 lần (trắc nghiệm → chọn chữ → gõ Hán Việt/chọn âm đọc) thì được GIEO HẠT.
+- Cây lớn dần mỗi lần TƯỚI đúng hạn: hạt giống → nảy mầm → cây non → cây lớn → nụ hoa → NỞ HOA. Tưới sai thì tụt một bậc. Hạn tưới: 4h, 12h, 1 ngày, 6 ngày, 12 ngày, 48 ngày.
+- Điểm: +10 mỗi câu đúng (thêm thưởng combo), +20 khi gieo hạt. Đạt mục tiêu điểm mỗi ngày để giữ chuỗi ngày 🔥; mỗi 7 ngày liên tiếp được 1 ❄️ băng giữ chuỗi.
+- Tưới cây (ôn đến hạn), Ôn nhanh 60 giây, Từ khó, Vườn, Từ điển (lọc theo lớp, nhóm nghĩa, trạng thái), Thành tích (cấp độ, biểu đồ 7 ngày, 16 huy hiệu).
