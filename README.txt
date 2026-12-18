@@ -1,10 +1,12 @@
-KANJI 2000 – BẢN KIỂU MEMRISE (dùng cá nhân)
+KANJI 2000 – BẢN NHIỀU BỘ DỮ LIỆU (Kanji + N3 + N2 + N1 …)
 
-CÁCH ĐƯA LÊN GITHUB: upload TẤT CẢ file trong thư mục này (index.html, data.js, sw.js, manifest.json, các icon-*.png) vào cùng một thư mục của repo. Chờ tab Actions xanh rồi mở app; nếu vẫn thấy bản cũ, trên điện thoại hãy tải lại trang 1-2 lần.
-Tiến độ cũ (bản trước) được tự động chuyển sang: mỗi chữ đã học trở thành "hạt giống" trở lên.
+CÁCH ĐƯA LÊN GITHUB: upload TẤT CẢ file (index.html, data.js, sw.js, manifest.json, icon-*.png) vào cùng một thư mục của repo. Nếu điện thoại vẫn hiện bản cũ, tải lại trang 1-2 lần.
 
-CÁCH HỌC
-- Mỗi bài có ~5 chữ: xem từng chữ (nghĩa, Hán Việt, On/Kun) rồi làm bài kiểm tra liên tục. Mỗi chữ phải đúng 3 lần (trắc nghiệm → chọn chữ → gõ Hán Việt/chọn âm đọc) thì được GIEO HẠT.
-- Cây lớn dần mỗi lần TƯỚI đúng hạn: hạt giống → nảy mầm → cây non → cây lớn → nụ hoa → NỞ HOA. Tưới sai thì tụt một bậc. Hạn tưới: 4h, 12h, 1 ngày, 6 ngày, 12 ngày, 48 ngày.
-- Điểm: +10 mỗi câu đúng (thêm thưởng combo), +20 khi gieo hạt. Đạt mục tiêu điểm mỗi ngày để giữ chuỗi ngày 🔥; mỗi 7 ngày liên tiếp được 1 ❄️ băng giữ chuỗi.
-- Tưới cây (ôn đến hạn), Ôn nhanh 60 giây, Từ khó, Vườn, Từ điển (lọc theo lớp, nhóm nghĩa, trạng thái), Thành tích (cấp độ, biểu đồ 7 ngày, 16 huy hiệu).
+IMPORT DỮ LIỆU MỚI (N3, N2, N1…)
+- Bấm nút "＋ Import" ở thanh bộ dữ liệu phía trên (hoặc Cài đặt → Import bộ dữ liệu), chọn file JSON.
+- Mỗi mục cần có: word (từ) và meaning (nghĩa). Nên có: reading (cách đọc), unit (nhóm/bài), no (số thứ tự). Có thể thêm example, example_vi.
+- Tên bộ tự nhận từ tên file (ví dụ mimikara3_import.json → N3) và có thể sửa. Import trùng tên sẽ cập nhật bộ cũ và GIỮ tiến độ.
+- Mỗi bộ có thanh nhóm nhỏ (Unit 01, Unit 02…) giống tab Lớp của Kanji, và có đủ các tab Học, Kiểm tra, Vườn, Từ điển, Thành tích.
+- Điểm và chuỗi ngày dùng chung cho tất cả bộ.
+
+LƯU Ý: dữ liệu import lưu trên trình duyệt của thiết bị; dùng "Xuất tất cả" trong Cài đặt để sao lưu (gồm cả dữ liệu import và tiến độ).
