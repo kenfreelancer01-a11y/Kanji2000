@@ -1,6 +1,6 @@
 VƯỜN TỪ VỰNG – HỌC TỪ VỰNG KIỂU MEMRISE (dùng cá nhân)
 
-Trang đầu là thư viện KHÓA HỌC: Kanji (có sẵn), và các bộ bạn import (N3, N2, N1, Oxford 3000…). Chọn một khóa để vào menu học (Học, Kiểm tra, Vườn, Từ điển, Thành tích). Nút ← Khóa học ở đầu mỗi tab để quay lại. Nút ⋯ trên mỗi khóa: mở, đổi tên, cập nhật (import lại), xuất JSON, đặt lại tiến độ, xóa.
+Trang đầu là thư viện KHÓA HỌC: Kanji (có sẵn), và các bộ bạn import (N3, N2, N1, Oxford 3000…). Chọn một khóa để vào menu học (Học, Kiểm tra, Vườn, Từ điển, Thành tích). Nút ← Khóa học ở đầu mỗi tab để quay lại. Nút ⋯ trên mỗi khóa: mở, đổi tên, cập nhật (import lại), xuất JSON, đặt lại tiến độ, xóa. Khóa Kanji cũng xóa được (chỉ ẩn khỏi thư viện, giữ nguyên tiến độ) và khôi phục lại bằng thẻ "Khôi phục khóa học Kanji" ở cuối trang Khóa học.
 
 CÁCH ĐƯA LÊN GITHUB: upload TẤT CẢ file (index.html, data.js, sw.js, manifest.json, icon-*.png) vào cùng một thư mục của repo. Nếu điện thoại vẫn hiện bản cũ: Cài đặt → (trang Khóa học) hoặc xóa dữ liệu trang web rồi tải lại 1-2 lần. Tiến độ cũ được giữ nguyên.
 
