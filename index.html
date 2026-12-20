@@ -2,11 +2,11 @@
 <html lang="vi"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kanji 2000 – Học Kanji</title>
+<title>Vườn Từ Vựng – Học từ vựng kiểu Memrise</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#e11d48">
+<meta name="theme-color" content="#4f46e5">
 <style>
 :root{--bg:#fbf5f4;--card:#fff;--tx:#2b1a1f;--mu:#7b6a6f;--bd:#eadfe0;--pr:#e11d48;--pr2:#ffe9ee;--ok:#16a34a;--no:#dc2626;--g1:#16a34a;--g2:#0d9488;--g3:#2563eb;--g4:#d97706;--g5:#7c3aed;--g6:#db2777;--gS:#475569;--hl:#fde68a;--gold:#f59e0b}
 @media(prefers-color-scheme:dark){:root{--bg:#1a1114;--card:#26191d;--tx:#f7e9ec;--mu:#b7a2a8;--bd:#3d2a30;--pr:#fb7185;--pr2:#3b1f27;--hl:#854d0e}}
@@ -73,7 +73,7 @@ select{padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(
 .fly{position:fixed;left:50%;top:30%;transform:translateX(-50%);font-weight:900;font-size:30px;color:var(--gold);pointer-events:none;z-index:60;animation:fly .8s ease-out forwards;text-shadow:0 2px 8px #0003}@keyframes fly{to{transform:translate(-50%,-60px);opacity:0}}
 .toast{position:fixed;left:12px;right:12px;top:12px;z-index:80;background:#1e1b4b;color:#fff;padding:12px 14px;border-radius:14px;font-size:14px;box-shadow:0 6px 24px #0005;animation:pop .5s both}
 a{color:var(--pr)}
-.ds{margin:0 0 10px}.chip.big{font-weight:700;padding:7px 18px}
+.cbar{display:flex;align-items:center;gap:10px;margin:0 0 10px}.cbar .cname{font-weight:800;font-size:16px;color:var(--pr)}.course{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--bd);border-radius:18px;background:var(--card);margin-bottom:10px;cursor:pointer}.course .cover{width:68px;height:68px;border-radius:16px;color:#fff;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}.course .cinfo{flex:1;min-width:0}.course.add{border-style:dashed}
 .les .k1.v{font-size:14px;max-width:110px;text-align:center;word-break:break-all;line-height:1.15}
 .gtile .k.v{font-size:14px;text-align:center;word-break:break-all;padding:0 3px;line-height:1.2}
 .ggrid.v{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
@@ -93,7 +93,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const noDia=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim();
 const dayNum=(t)=>{const d=new Date(t==null?Date.now():t);d.setHours(0,0,0,0);return Math.round(d.getTime()/DAY)};
 /* ===== STATE ===== */
-function defaults(){return{v:3,cur:'kanji',c:{},s:{lesson:5,goal:100,ord:'grade',grp:'',gr:{1:1,2:1,3:1,4:1,5:1,6:1,S:1},auto:1,en:1,typing:1,sfx:1,hideT:1},pts:0,hist:{},streak:{n:0,best:0,goalDay:0,freeze:0},ach:{},qt:{},best:{speed:0,speedN:0},st:{planted:0,answers:0,correct:0,sessions:0,perfect:0,speeds:0,quick:0}}}
+function defaults(){return{v:3,cur:'kanji',c:{},s:{lesson:5,goal:100,accent:'en-US',rate:.9,ord:'grade',grp:'',gr:{1:1,2:1,3:1,4:1,5:1,6:1,S:1},auto:1,en:1,typing:1,sfx:1,hideT:1},pts:0,hist:{},streak:{n:0,best:0,goalDay:0,freeze:0},ach:{},qt:{},best:{speed:0,speedN:0},st:{planted:0,answers:0,correct:0,sessions:0,perfect:0,speeds:0,quick:0}}}
 function load(){let d;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(!d){try{const o=JSON.parse(localStorage.getItem('kj2000v1'));d=defaults();if(o&&o.c){for(const id in o.c){const x=o.c[id];d.c[id]={st:Math.max(1,Math.min(6,x.b||1)),next:(x.d||0)*DAY,n:x.n||1,w:x.w||0}}d.st.planted=Object.keys(d.c).length;if(o.s){d.s.gr=o.s.gr||d.s.gr;d.s.ord=o.s.ord||'grade';d.s.grp=o.s.grp||'';if(o.s.auto!=null)d.s.auto=o.s.auto;if(o.s.en!=null)d.s.en=o.s.en}}}catch(e){}}
  d=Object.assign(defaults(),d||{});['s','streak','best','st'].forEach(k=>d[k]=Object.assign(defaults()[k],d[k]));return d}
@@ -103,8 +103,8 @@ let SETS;try{SETS=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
 if(!SETS||!SETS.cols)SETS={cols:[],slot:1};
 function saveSets(){try{localStorage.setItem(SKEY,JSON.stringify(SETS));return true}catch(e){toast('⚠️ Bộ nhớ trình duyệt đã đầy, không lưu được dữ liệu import.');return false}}
 let IT={},COLS=[],CI={};
-function buildCols(){IT={};CI={};COLS=[{id:'kanji',name:'Kanji',type:'k',ids:KJ.map(w=>w.id),groups:GR}];KJ.forEach(w=>{IT[w.id]=w});
- SETS.cols.forEach(c=>{const ids=[];c.items.forEach(x=>{IT[x.id]={t:'v',id:x.id,col:c.id,w:x.w,r:x.r,m:x.m,g:x.g,no:x.no,ex:x.ex||'',exv:x.exv||''};ids.push(x.id)});COLS.push({id:c.id,name:c.name,type:'v',ids,groups:[...new Set(c.items.map(x=>x.g))]})});
+function buildCols(){IT={};CI={};COLS=[{id:'kanji',name:'Kanji',type:'k',lang:'ja',ids:KJ.map(w=>w.id),groups:GR}];KJ.forEach(w=>{IT[w.id]=w});
+ SETS.cols.forEach(c=>{const ids=[];c.items.forEach(x=>{IT[x.id]={t:'v',id:x.id,col:c.id,lang:c.lang||'ja',w:x.w,r:x.r,m:x.m,g:x.g,no:x.no,ex:x.ex||'',exv:x.exv||'',pos:x.pos||'',d:x.d||''};ids.push(x.id)});COLS.push({id:c.id,name:c.name,type:'v',lang:c.lang||'ja',ids,groups:[...new Set(c.items.map(x=>x.g))]})});
  COLS.forEach(c=>{CI[c.id]=c.ids.map(id=>IT[id])})}
 buildCols();
 const col=()=>COLS.find(c=>c.id===DB.cur)||COLS[0];
@@ -139,7 +139,7 @@ function addPts(p){const d=dayNum(),before=todayPts();DB.pts+=p;DB.hist[d]=befor
   if(DB.streak.n%7===0&&DB.streak.freeze<2){DB.streak.freeze++;setTimeout(()=>toast('❄️ Thưởng 1 băng giữ chuỗi!'),2500)}
   toast('🎉 Hoàn thành mục tiêu hôm nay! 🔥 Chuỗi '+DB.streak.n+' ngày')}}
 const lvl=()=>Math.floor(Math.sqrt(DB.pts/50))+1;
-const TITLES=['Người mới','Học trò','Thư sinh','Học giả','Sĩ tử','Tú tài','Cử nhân','Tiến sĩ','Trạng nguyên','Kanji Master'];
+const TITLES=['Người mới','Học trò','Thư sinh','Học giả','Sĩ tử','Tú tài','Cử nhân','Tiến sĩ','Trạng nguyên','Bậc thầy từ vựng'];
 const lvTitle=L=>TITLES[Math.min(9,Math.floor((L-1)/2))];
 function ringSVG(p,sz,col){const r=(sz-10)/2,c=2*Math.PI*r;return `<svg width="${sz}" height="${sz}" style="transform:rotate(-90deg)"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--bd)" stroke-width="9"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col||'var(--pr)'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,p))}"/></svg>`}
 /* ===== ACHIEVEMENTS ===== */
@@ -167,7 +167,10 @@ function checkAch(){ACH.forEach((a,i)=>{if(!DB.ach[a.id]&&a.ok()){DB.ach[a.id]=D
 /* ===== SPEECH + SFX ===== */
 const kana=t=>t.replace(/[-.（）()]/g,'');
 function sayJa(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
-function speak(it){if(!it)return;if(it.t==='v'){sayJa((rvars(it.r)[0]||it.w).replace(/[・\s]/g,''));return}
+function pickVoice(lang){const vs=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(lang.toLowerCase()));return vs.find(v=>/premium|enhanced/i.test(v.name))||vs.find(v=>/samantha|ava|allison|susan|daniel|serena|kate|google|siri/i.test(v.name))||vs[0]||null}
+function sayEn(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[«»]/g,''));const lg=DB.s.accent||'en-US';u.lang=lg;const v=pickVoice(lg);if(v)u.voice=v;u.rate=DB.s.rate||.9;speechSynthesis.speak(u)}catch(e){}}
+function sayEx(id,i){const w=IT[id],t=String(w.ex||'').split('\n')[i];if(!t)return;w.lang==='en'?sayEn(t):sayJa(t)}
+function speak(it){if(!it)return;if(it.t==='v'&&it.lang==='en'){sayEn(it.w);return}if(it.t==='v'){sayJa((rvars(it.r)[0]||it.w).replace(/[・\s]/g,''));return}
  try{speechSynthesis.cancel();[it.on[0],it.kn[0]].filter(Boolean).map(kana).forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.8;speechSynthesis.speak(u)})}catch(e){}}
 let AC=null;function beep(ok){if(!DB.s.sfx)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);const t=AC.currentTime;o.type='sine';if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.09)}else{o.frequency.setValueAtTime(260,t);o.frequency.setValueAtTime(190,t+.12)}g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3)}catch(e){}}
 /* ===== ROMAJI (gõ cách đọc từ vựng) ===== */
@@ -186,6 +189,7 @@ function toRomaji(s){s=String(s).replace(/[\u30A1-\u30F6]/g,c=>String.fromCharCo
 function canon(s){s=String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'').replace(/nn/g,'n');
  [['sha','sya'],['shu','syu'],['sho','syo'],['shi','si'],['cha','tya'],['chu','tyu'],['cho','tyo'],['chi','ti'],['tsu','tu'],['jya','zya'],['jyu','zyu'],['jyo','zyo'],['ja','zya'],['ju','zyu'],['jo','zyo'],['ji','zi'],['fu','hu'],['dzu','zu'],['du','zu']].forEach(p=>{s=s.split(p[0]).join(p[1])});
  return s.replace(/ou/g,'o').replace(/oo/g,'o').replace(/uu/g,'u').replace(/aa/g,'a').replace(/ii/g,'i').replace(/ee/g,'e').replace(/ei/g,'e')}
+function evars(w){const out=new Set();String(w).split(/[\/;]/).forEach(p=>{p=p.trim();if(!p)return;out.add(p.replace(/\(.*?\)/g,'').trim());out.add(p.replace(/[()]/g,''))});return [...out].filter(Boolean)}
 function rvars(r){const out=new Set();String(r||'').split(/[;；]/).forEach(p=>{p=p.trim();if(!p)return;const main=p.replace(/[（(].*?[）)]/g,'').trim();if(main)out.add(main);const m=p.match(/[（(].*?[）)]/g);if(m)m.forEach(x=>{const t=x.replace(/[（()）]/g,'').trim();if(t)out.add(t)});out.add(p.replace(/[（()）]/g,''))});return [...out]}
 /* ===== LABELS ===== */
 const meanLab=w=>w.vi?w.vi.split(/[,;]/).slice(0,2).map(x=>x.trim()).join(', '):w.en;
@@ -194,13 +198,16 @@ const quizLab=w=>w.hv&&w.vi?`${hvLab(w)} — ${meanLab(w)}`:w.hv?hvLab(w):meanLa
 const mLab=w=>{const m=w.m||'';return m.length>90?m.slice(0,88)+'…':m};
 const optLab=w=>w.t==='k'?quizLab(w):mLab(w);
 const wtxt=w=>w.t==='k'?w.k:w.w;
-function bigHTML(it,px){px=px||120;let s=px;if(it.t==='v'){const n=[...it.w].length;s=px*(n<=2?.75:n<=4?.55:n<=7?.4:.28)}return `<div class="kbig kj" style="font-size:${Math.round(s)}px">${esc(wtxt(it))}</div>`}
+function bigHTML(it,px){px=px||120;let s=px;if(it.t==='v'){const n=[...it.w].length;s=px*(it.lang==='en'?(n<=4?.8:n<=8?.62:n<=12?.46:.34):(n<=2?.75:n<=4?.55:n<=7?.4:.28))}return `<div class="kbig kj" style="font-size:${Math.round(s)}px">${esc(wtxt(it))}</div>`}
 function readings(w){return (w.on.length?`<div class="rd kj"><small>ON</small>${esc(w.on.join('、'))}</div>`:'')+(w.kn.length?`<div class="rd kj"><small>KUN</small>${esc(w.kn.join('、'))}</div>`:'')}
 function backK(w){return `<div class="hv">${esc(w.hv||'—')}</div>${w.vi?`<div class="vi">${esc(w.vi)}</div>`:''}${DB.s.en||!w.vi?`<div class="en">${esc(w.en)}</div>`:''}${readings(w)}
  <div style="margin-top:8px"><span class="chip2">Bộ ${esc(w.r)}${w.rn?' (#'+w.rn+')':''}</span><span class="chip2">${w.st} nét</span><span class="chip2">${GN(w.g)}</span><span class="chip2">${esc(w.gp)}</span></div>
  <div class="muted" style="font-size:13px;margin-top:8px"><a href="https://jisho.org/search/${encodeURIComponent(w.k)}%20%23kanji" target="_blank" rel="noopener">Tra Jisho (nét viết, từ ví dụ)</a></div>`}
-function backV(w){const rm=toRomaji(rvars(w.r)[0]||w.w);return `<div class="hv kj" style="text-transform:none;font-size:26px">${esc(w.r)}</div><div class="muted" style="font-size:13px">${esc(rm)}</div><div class="vi" style="margin-top:8px">${esc(w.m)}</div>${w.ex?`<div class="rd kj" style="font-size:15px">${esc(w.ex)}${w.exv?`<div class="muted" style="font-size:13px">${esc(w.exv)}</div>`:''}</div>`:''}
- <div style="margin-top:8px"><span class="chip2">${esc(w.g)}</span><span class="chip2">#${w.no}</span></div>`}
+function backV(w){const en=w.lang==='en',lines=String(w.ex||'').split('\n').filter(Boolean),vl=String(w.exv||'').split('\n');
+ const exH=lines.map((t,i)=>`<div class="rd ${en?'':'kj'}" style="font-size:15px;display:flex;gap:8px;align-items:flex-start"><div style="flex:1">${esc(t)}${vl[i]?`<div class="muted" style="font-size:13px">${esc(vl[i])}</div>`:''}</div><button class="spk" style="width:34px;height:34px;font-size:15px;flex:none" onclick="event.stopPropagation();sayEx(${w.id},${i})">🔊</button></div>`).join('');
+ const tags=`<div style="margin-top:8px"><span class="chip2">${esc(w.g)}</span><span class="chip2">#${w.no}</span></div>`;
+ if(en)return `<div class="muted" style="font-size:16px">${esc(w.r!==w.w?w.r:'')}${w.pos?` · <i>${esc(w.pos)}</i>`:''}</div><div class="vi" style="margin-top:8px">${esc(w.m)}</div>${w.d?`<div class="en">${esc(w.d)}</div>`:''}${exH}${tags}`;
+ const rm=toRomaji(rvars(w.r)[0]||w.w);return `<div class="hv kj" style="text-transform:none;font-size:26px">${esc(w.r)}</div><div class="muted" style="font-size:13px">${esc(rm)}</div><div class="vi" style="margin-top:8px">${esc(w.m)}</div>${exH}${tags}`}
 const back=w=>w.t==='k'?backK(w):backV(w);
 function tileHTML(id,click){const it=IT[id];return `<div class="gtile" onclick="${click||'detail('+id+')'}"><span class="k kj ${it.t==='v'?'v':''}">${esc(wtxt(it))}</span>${pl(id,34)}</div>`}
 function rowHTML(id,right){const w=IT[id];
@@ -224,10 +231,10 @@ let TAB='home';
 function setNav(on){const n=$('#nav');if(!on){n.style.display='none';$('#app').classList.add('nonav');return}
  $('#app').classList.remove('nonav');n.style.display='flex';
  n.innerHTML='<div class="in">'+[['home','📚','Học'],['quick','⚡','Kiểm tra'],['garden','🌱','Vườn'],['dict','📖','Từ điển'],['trophy','🏆','Thành tích'],['set','⚙️','Cài đặt']].map(t=>`<button class="${TAB===t[0]?'on':''}" onclick="go('${t[0]}')"><i>${t[1]}</i>${t[2]}</button>`).join('')+'</div>'}
-function go(t){TAB=t;S=null;lessonView.n=0;({home,quick,garden,dict,trophy,set:settings})[t]()}
-function dsBar(){return `<div class="hs ds">${COLS.map(c=>`<button class="chip big ${c.id===col().id?'on':''}" onclick="setCol('${c.id}')">${esc(c.name)}</button>`).join('')}<button class="chip" onclick="importDlg()">＋ Import</button></div>`}
-function setCol(id){DB.cur=id;save();home.sec=null;BF={q:'',g:'ALL',gp:-1,s:'all'};GF='all';go(TAB)}
-function view(title,inner,bk,nobar){setNav(true);$('#app').innerHTML=`<header>${bk?`<button class="ib" onclick="${bk}">←</button>`:''}<h1>${title}</h1></header>${nobar?'':dsBar()}${inner}`;window.scrollTo(0,0)}
+function go(t){TAB=t;S=null;lessonView.n=0;({home,quick,garden,dict,trophy,set:()=>settings(),lib:library})[t]()}
+function courseBar(){const c=col();return `<div class="cbar"><button class="chip" onclick="library()">← Khóa học</button><span class="cname">${esc(c.name)}</span></div>`}
+function openCourse(id){DB.cur=id;save();home.sec=null;BF={q:'',gi:-1,gp:-1,s:'all'};GF='all';go('home')}
+function view(title,inner,bk,nobar,nonav){setNav(!nonav);$('#app').innerHTML=`<header>${bk?`<button class="ib" onclick="${bk}">←</button>`:''}<h1>${title}</h1></header>${nobar?'':courseBar()}${inner}`;window.scrollTo(0,0)}
 function askConfirm(msg,yes,okLabel){const m=document.createElement('div');m.className='modal';m.style.alignItems='center';m.innerHTML=`<div class="in" style="max-width:340px;border-radius:20px;margin:16px"><p style="font-size:16px;margin:4px 0 14px">${msg}</p><div class="grid"><button class="btn sec" id="cn">Ở lại</button><button class="btn" id="cy">${okLabel||'Đồng ý'}</button></div></div>`;document.body.appendChild(m);m.querySelector('#cn').onclick=()=>m.remove();m.querySelector('#cy').onclick=()=>{m.remove();yes()}}
 /* ===== HOME ===== */
 function counts(){const t=Date.now();let due=0,hard=0,learned=0;for(const id in DB.c){if(!inCol(+id))continue;const c=DB.c[id];learned++;if(c.next<=t)due++;if(c.w>=2&&c.st<=4)hard++}return{due,hard,learned}}
@@ -238,7 +245,7 @@ function home(){TAB='home';lessonView.n=0;const c=col(),secs=sections();SEC=secs
  const lessonsHTML=!sec?`<div class="card muted">${c.type==='k'?'Không có chữ nào trong bộ lọc hiện tại. Vào Cài đặt để chọn lại cấp độ / nhóm nghĩa.':'Bạn đã hoàn thành hoặc đã thuộc toàn bộ mục trong bộ này 🎉'}</div>`:sec.ls.map(l=>{const p=lesPlanted(l),bl=l.ids.filter(id=>stage(id)===6).length;
   return `<div class="les ${p===l.ids.length?'done':''}" onclick="lessonView(${l.n})"><div class="no">${p===l.ids.length?'✓':l.n}</div><div class="ks">${l.ids.map(lesKey).join('')}</div><div class="pr">${p}/${l.ids.length}<br>${bl?'🌸'+bl:''}</div></div>`}).join('');
  const secSel=secs.length>1?(secs.length<=24?`<div class="hs">${secs.map((s,i)=>`<button class="chip ${s===sec?'on':''}" onclick="home.sec=SEC[${i}].k;home()">${esc(s.k)}</button>`).join('')}</div>`:`<div class="set" style="border:0"><span>Phần</span><select onchange="home.sec=SEC[+this.value].k;home()">${secs.map((s,i)=>`<option value="${i}" ${s===sec?'selected':''}>${esc(s.k)}</option>`).join('')}</select></div>`):'';
- view(`<img src="icon-192.png" style="width:28px;height:28px" alt=""><span>${c.type==='k'?'Kanji 2000':'Học '+esc(c.name)}</span>`,`${c.type==='k'&&DB.s.grp?`<div class="banner"><span>Đang học nhóm nghĩa: <b>${esc(DB.s.grp)}</b></span><button onclick="DB.s.grp='';save();home()">Bỏ lọc</button></div>`:''}
+ view(`<img src="icon-192.png" style="width:28px;height:28px" alt=""><span>${'Học '+esc(c.name)}</span>`,`${c.type==='k'&&DB.s.grp?`<div class="banner"><span>Đang học nhóm nghĩa: <b>${esc(DB.s.grp)}</b></span><button onclick="DB.s.grp='';save();home()">Bỏ lọc</button></div>`:''}
  <div class="card"><div class="stat"><div class="ring">${ringSVG(tp/goal,84,tp>=goal?'var(--ok)':'var(--pr)')}<b>${tp}<small>/${goal} điểm</small></b></div>
   <div style="flex:1"><div style="font-size:18px;font-weight:800">🔥 ${DB.streak.n} ngày liên tiếp</div><div class="muted" style="font-size:13px">${tp>=goal?'✅ Đã đạt mục tiêu hôm nay!':'Còn '+(goal-tp)+' điểm để giữ chuỗi'}${DB.streak.freeze?` · ❄️×${DB.streak.freeze}`:''}</div>
   <div style="margin-top:8px;font-size:13px">Cấp <b>${L}</b> · ${lvTitle(L)} · ⭐ ${DB.pts}</div><div class="bar" style="height:7px;margin-top:4px"><i style="width:${Math.max(2,lp*100)}%;background:var(--gold)"></i></div></div></div></div>
@@ -262,7 +269,7 @@ function vReadOpts(w,ans){const seen=new Set([ans]),out=[],nl=[...ans].length;
  for(const tr of tiersFor(w)){const c=shuf(tr).filter(x=>x.id!==w.id).sort((a,b)=>Math.abs([...(rvars(a.r)[0]||'')].length-nl)-Math.abs([...(rvars(b.r)[0]||'')].length-nl));
   for(const x of c){if(out.length>=3)break;const r=rvars(x.r)[0];if(!r||seen.has(r))continue;seen.add(r);out.push(r)}if(out.length>=3)break}return shuf([ans,...out])}
 function pickType(it,w){const ty=DB.s.typing,k=S.kind;
- if(w.t==='v'){const hasR=w.r!==w.w;
+ if(w.t==='v'){const hasR=w.lang!=='en'&&w.r!==w.w;
   if(k==='learn')return [['v2m'],['m2v'],[ty?'vtype':(hasR?'vread':'m2v')]][Math.min(it.step,2)][0];
   if(k==='speed')return rnd(['v2m','m2v']);
   const st=stage(w.id);let ts=st<=2?['v2m','m2v']:st<=4?['m2v',hasR?'vread':'v2m','v2m']:[ty?'vtype':'m2v',hasR?'vread':'m2v'];if(k==='practice'&&ty&&Math.random()<.3)ts=['vtype'];return rnd(ts)}
@@ -306,9 +313,10 @@ function drawQ(){const q=S.q,w=q.w;let h='';
  else if(q.t==='m2k')h=`<div class="qh">Chọn chữ Kanji đúng</div><div class="hv center" style="font-size:24px">${esc(quizLab(w))}</div><div class="sp"></div><div class="two">${q.o.map((x,k)=>`<button class="opt kjo kj" id="o${k}" onclick="pick(${k})">${esc(x.k)}</button>`).join('')}</div>`;
  else if(q.t==='read')h=`<div class="qh">Chọn âm <b>${q.rk==='on'?'On (音読み)':'Kun (訓読み)'}</b> của chữ</div>${kb}<div class="two">${q.o.map((x,k)=>`<button class="opt kj" style="text-align:center;font-size:22px;margin:0" id="o${k}" onclick="pick(${k})">${esc(x)}</button>`).join('')}</div>`;
  else if(q.t==='type')h=`<div class="qh">Gõ âm Hán Việt của chữ</div>${kb}<div class="meta">${esc(w.en)}</div><input id="ans" class="txt" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ âm Hán Việt (có dấu hoặc không dấu)…" onkeydown="if(event.key==='Enter')checkType()"><button class="btn" onclick="checkType()">Kiểm tra</button>`;
- else if(q.t==='v2m')h=`<div class="qh">Chọn nghĩa đúng của từ</div>${kb}`+q.o.map((x,k)=>`<button class="opt" id="o${k}" onclick="pick(${k})">${esc(mLab(x))}</button>`).join('');
- else if(q.t==='m2v')h=`<div class="qh">Chọn từ tiếng Nhật đúng</div><div class="vi center" style="font-size:20px;margin:10px 0">${esc(mLab(w))}</div>${q.o.map((x,k)=>`<button class="opt kj" style="font-size:20px" id="o${k}" onclick="pick(${k})">${esc(x.w)}</button>`).join('')}`;
+ else if(q.t==='v2m')h=`<div class="qh">Chọn nghĩa đúng của từ</div>${kb}${w.lang==='en'?`<div class="center" style="margin-bottom:6px"><button class="spk" onclick="speak(IT[${w.id}])">🔊</button> <span class="muted">${esc(w.r)}</span></div>`:''}`+q.o.map((x,k)=>`<button class="opt" id="o${k}" onclick="pick(${k})">${esc(mLab(x))}</button>`).join('');
+ else if(q.t==='m2v')h=`<div class="qh">Chọn từ tiếng ${w.lang==='en'?'Anh':'Nhật'} đúng</div><div class="vi center" style="font-size:20px;margin:10px 0">${esc(mLab(w))}</div>${q.o.map((x,k)=>`<button class="opt kj" style="font-size:20px" id="o${k}" onclick="pick(${k})">${esc(x.w)}</button>`).join('')}`;
  else if(q.t==='vread')h=`<div class="qh">Chọn cách đọc đúng của từ</div>${kb}<div class="meta">${esc(mLab(w))}</div><div class="sp"></div><div class="two">${q.o.map((x,k)=>`<button class="opt kj" style="text-align:center;font-size:19px;margin:0" id="o${k}" onclick="pick(${k})">${esc(x)}</button>`).join('')}</div>`;
+ else if(w.lang==='en')h=`<div class="qh">Gõ từ tiếng Anh có nghĩa</div><div class="vi center" style="font-size:22px;margin:10px 0">${esc(mLab(w))}</div><div class="meta">${esc(w.pos||'')} · ${[...w.w].length} chữ cái · bắt đầu bằng “${esc(w.w[0])}”</div><div class="center" style="margin:6px 0"><button class="spk" onclick="speak(IT[${w.id}])">🔊</button></div><input id="ans" class="txt" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh…" onkeydown="if(event.key==='Enter')checkType()"><button class="btn" onclick="checkType()">Kiểm tra</button>`;
  else h=`<div class="qh">Gõ cách đọc của từ bằng romaji</div>${kb}<div class="meta">${esc(mLab(w))}</div><input id="ans" class="txt" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ví dụ: dansei (không cần dấu)" onkeydown="if(event.key==='Enter')checkType()"><button class="btn" onclick="checkType()">Kiểm tra</button>`;
  sessionShell(`<div class="card">${h}<div id="fb"></div></div>`);if(q.t==='type'||q.t==='vtype')setTimeout(()=>{const e=$('#ans');if(e)e.focus()},100)}
 const strOpts=q=>q.t==='read'||q.t==='vread';
@@ -316,7 +324,8 @@ function pick(k){if(S.locked)return;const q=S.q;const ok=strOpts(q)?q.o[k]===q.a
  document.querySelectorAll('.opt').forEach((b,i)=>{const good=strOpts(q)?q.o[i]===q.ans:q.o[i].id===q.w.id;if(good)b.classList.add('ok');else if(i===k)b.classList.add('no')});
  resolve(ok)}
 function checkType(){if(S.locked)return;const raw=$('#ans').value,v=noDia(raw);if(!v)return;const q=S.q;let ok;
- if(q.t==='vtype'){const c=canon(raw);ok=!!c&&rvars(q.w.r).some(r=>canon(toRomaji(r))===c)}
+ if(q.t==='vtype'&&q.w.lang==='en'){const nz=s=>noDia(s).replace(/[^a-z0-9]/g,''),c=nz(raw);ok=!!c&&evars(q.w.w).some(x=>nz(x)===c)}
+ else if(q.t==='vtype'){const c=canon(raw);ok=!!c&&rvars(q.w.r).some(r=>canon(toRomaji(r))===c)}
  else ok=q.w.hv.split(/[,;]/).map(noDia).filter(Boolean).includes(v);
  $('#ans').disabled=true;resolve(ok)}
 function resolve(ok){S.locked=true;const q=S.q,w=q.w,it=S.cur,spd=S.kind==='speed';S.tot++;DB.st.answers++;beep(ok);
@@ -394,7 +403,7 @@ function dict(){TAB='dict';const c=col(),k=c.type==='k';
  <div class="hs">${[['all','Mọi trạng thái'],['new','Chưa học'],['learn','Đang học'],['bloom','Nở hoa']].map(x=>`<button class="chip ${BF.s===x[0]?'on':''}" onclick="BF.s='${x[0]}';dict()">${x[1]}</button>`).join('')}</div>
  ${k?`<div class="set" style="border:0"><span>Nhóm nghĩa</span><select onchange="BF.gp=+this.value;drawList()"><option value="-1">Tất cả nhóm</option>${GROUPS.map((g,i)=>`<option value="${i}" ${BF.gp===i?'selected':''}>${esc(g)}</option>`).join('')}</select></div>`:''}<div id="list"></div>`);drawList()}
 function drawList(){const c=col(),k=c.type==='k',qr=BF.q.trim(),q=noDia(BF.q),latin=/^[a-z' -]{2,}$/i.test(qr),cq=latin?canon(qr):'';
- const r=CI[c.id].filter(w=>(BF.gi<0||w.g===c.groups[BF.gi])&&(!k||BF.gp<0||w.gp===GROUPS[BF.gp])&&(BF.s==='all'||(BF.s==='new'?!stage(w.id):BF.s==='learn'?(stage(w.id)>=1&&stage(w.id)<6):stage(w.id)===6))&&(!q||(k?(w.k.includes(qr)||noDia(w.hv).includes(q)||noDia(w.vi).includes(q)||noDia(w.en).includes(q)):(w.w.includes(qr)||w.r.includes(qr)||noDia(w.m).includes(q)||(cq&&canon(toRomaji(w.r)).includes(cq)))))).sort(k?(CMP[DB.s.ord]||CMP.grade):((a,b)=>a.no-b.no||a.id-b.id));
+ const r=CI[c.id].filter(w=>(BF.gi<0||w.g===c.groups[BF.gi])&&(!k||BF.gp<0||w.gp===GROUPS[BF.gp])&&(BF.s==='all'||(BF.s==='new'?!stage(w.id):BF.s==='learn'?(stage(w.id)>=1&&stage(w.id)<6):stage(w.id)===6))&&(!q||(k?(w.k.includes(qr)||noDia(w.hv).includes(q)||noDia(w.vi).includes(q)||noDia(w.en).includes(q)):(w.w.toLowerCase().includes(qr.toLowerCase())||w.r.includes(qr)||noDia(w.m).includes(q)||noDia(w.d||'').includes(q)||(cq&&w.lang!=='en'&&canon(toRomaji(w.r)).includes(cq)))))).sort(k?(CMP[DB.s.ord]||CMP.grade):((a,b)=>a.no-b.no||a.id-b.id));
  $('#list').innerHTML=`<div class="muted" style="margin:4px 0">${r.length} mục</div>${k&&BF.gp>=0?`<button class="btn sec" onclick="DB.s.grp=GROUPS[BF.gp];save();home.sec=null;go('home')">🎯 Chỉ học nhóm “${esc(GROUPS[BF.gp])}”</button>`:''}`+r.slice(0,120).map(w=>rowHTML(w.id)).join('')+(r.length>120?'<p class="muted center">Hiển thị 120 mục đầu — hãy dùng ô tìm kiếm hoặc bộ lọc.</p>':'')}
 function detail(id){const w=IT[id],c=DB.c[id];const m=document.createElement('div');m.className='modal';m.onclick=e=>{if(e.target===m)m.remove()};
  const info=c?`${plant(c.st,isDue(id),44)}<div><b>${ST[c.st]}</b><div class="muted" style="font-size:13px">${isDue(id)?'💧 Cần tưới ngay':'Tưới sau '+rel(c.next-Date.now())} · đã ôn ${c.n} lần · sai ${c.w} lần</div></div>`:`${plant(0,false,44)}<div><b>Chưa học</b></div>`;
@@ -417,40 +426,69 @@ function trophy(){TAB='trophy';const c=col(),Lv=lvl(),lo=50*(Lv-1)**2,hi=50*Lv*L
  <div class="card center"><div style="font-size:26px">⚡</div><b style="font-size:22px">${DB.best.speedN}</b><div class="muted" style="font-size:12px">kỷ lục ôn nhanh<br>${DB.best.speed} điểm</div></div></div>
  <div class="card"><b>Điểm 7 ngày gần nhất</b><div class="wk" style="margin-top:10px">${days.map(x=>`<div><span>${x[1]||''}</span><i style="height:${Math.max(2,70*x[1]/mx)}px;${x[1]>=DB.s.goal?'background:var(--ok)':''}"></i><span>${names[new Date(x[0]*DAY+DAY/2).getDay()]}</span></div>`).join('')}</div><div class="muted" style="font-size:12px;margin-top:6px">Cột xanh = đạt mục tiêu ${DB.s.goal} điểm</div></div>
  <div class="card"><b>Huy hiệu (${Object.keys(DB.ach).length}/${ACH.length})</b><div class="badges" style="margin-top:8px">${ACH.map(a=>`<div class="bd ${DB.ach[a.id]?'':'lock'}"><i>${a.ic}</i>${a.t}</div>`).join('')}</div></div>`)}
+/* ===== THƯ VIỆN KHÓA HỌC ===== */
+const COVER=['linear-gradient(135deg,#f43f5e,#be123c)','linear-gradient(135deg,#6366f1,#4338ca)','linear-gradient(135deg,#10b981,#047857)','linear-gradient(135deg,#f59e0b,#d97706)','linear-gradient(135deg,#06b6d4,#0e7490)','linear-gradient(135deg,#a855f7,#7e22ce)'];
+function coverTxt(c){const n=c.name.trim();if([...n].length<=3)return n;return n.split(/\s+/).map(w=>[...w][0]).join('').slice(0,3)}
+function courseStats(c){const t=Date.now();let pl=0,bl=0,due=0;for(const id of c.ids){const x=DB.c[id];if(x){pl++;if(x.st>=6)bl++;if(x.next<=t)due++}}return{pl,bl,due,n:c.ids.length}}
+function library(){TAB='lib';S=null;lessonView.n=0;setNav(false);const tp=todayPts(),goal=DB.s.goal;let dueAll=0;
+ const cards=COLS.map((c,i)=>{const s=courseStats(c);dueAll+=s.due;const pct=Math.round(100*s.pl/Math.max(1,s.n));
+  return `<div class="course" onclick="openCourse('${c.id}')"><div class="cover" style="background:${COVER[i%COVER.length]}">${c.type==='k'?'字':esc(coverTxt(c))}</div><div class="cinfo"><b>${esc(c.name)}</b>${DB.cur===c.id?' <span class="badge" style="background:var(--gold)">Gần nhất</span>':''}<div class="muted" style="font-size:12px">${c.type==='k'?'Kanji · '+s.n+' chữ':'Từ vựng '+(c.lang==='en'?'tiếng Anh':'tiếng Nhật')+' · '+s.n+' từ · '+c.groups.length+' nhóm'}</div><div class="bar" style="margin:6px 0 4px;height:7px"><i style="width:${pct}%;background:var(--ok)"></i></div><div class="muted" style="font-size:12px">🌱 ${s.pl}/${s.n} (${pct}%) · 🌸 ${s.bl}${s.due?` · <b style="color:#0284c7">💧 ${s.due} cần tưới</b>`:''}</div></div><button class="ib" onclick="event.stopPropagation();courseMenu('${c.id}')">⋯</button></div>`}).join('');
+ $('#app').innerHTML=`<header><h1><img src="icon-192.png" style="width:30px;height:30px" alt=""><span>Vườn Từ Vựng</span></h1><button class="ib" onclick="settings('lib')">⚙️</button></header>
+ <div class="card"><div class="stat"><div class="ring" style="width:64px;height:64px">${ringSVG(tp/goal,64,tp>=goal?'var(--ok)':'var(--pr)')}<b style="font-size:13px">${tp}<small>/${goal}</small></b></div><div style="flex:1"><div style="font-size:17px;font-weight:800">🔥 ${DB.streak.n} ngày liên tiếp</div><div class="muted" style="font-size:13px">Cấp ${lvl()} · ${lvTitle(lvl())} · ⭐ ${DB.pts}${DB.streak.freeze?' · ❄️×'+DB.streak.freeze:''}</div>${dueAll?`<div style="font-size:13px;margin-top:4px">💧 ${dueAll} mục cần tưới ở các khóa học</div>`:''}</div></div></div>
+ <b>Khóa học của tôi</b><div class="sp"></div>${cards}
+ <div class="course add" onclick="importDlg()"><div class="cover" style="background:var(--pr2);color:var(--pr)">＋</div><div class="cinfo"><b>Thêm khóa học</b><div class="muted" style="font-size:12px">Import file JSON (N3, N2, N1…)</div></div></div>`;window.scrollTo(0,0)}
+function courseMenu(id){const c=COLS.find(x=>x.id===id),k=c.type==='k';const m=document.createElement('div');m.className='modal';m.onclick=e=>{if(e.target===m)m.remove()};
+ m.innerHTML=`<div class="in"><b style="font-size:17px">${esc(c.name)}</b><div class="sp"></div><button class="btn" id="a1">▶ Mở khóa học</button>${k?'':`<div class="sp"></div><button class="btn sec" id="a2">✏️ Đổi tên</button><div class="sp"></div><button class="btn sec" id="a3">↻ Cập nhật dữ liệu (import lại)</button><div class="sp"></div><button class="btn sec" id="a4">⬇ Xuất khóa học (JSON)</button>`}<div class="sp"></div><button class="btn sec" id="a5">🧹 Đặt lại tiến độ</button>${k?'':`<div class="sp"></div><button class="btn" id="a6" style="background:#dc2626">🗑 Xóa khóa học</button>`}<div class="sp"></div><button class="btn sec" id="a0">Đóng</button></div>`;
+ document.body.appendChild(m);const on=(i,f)=>{const b=m.querySelector('#'+i);if(b)b.onclick=()=>{m.remove();f()}};
+ on('a0',()=>{});on('a1',()=>openCourse(id));on('a2',()=>renameDlg(id));on('a3',()=>importDlg(c.name));on('a4',()=>exportCourse(id));
+ on('a5',()=>askConfirm('Đặt lại toàn bộ tiến độ học của <b>'+esc(c.name)+'</b>? Không thể hoàn tác.',()=>{c.ids.forEach(i=>{delete DB.c[i];delete DB.qt[i]});save();library();toast('🧹 Đã đặt lại tiến độ '+esc(c.name))},'Đặt lại'));
+ on('a6',()=>delSet(id))}
+function renameDlg(id){const sc=SETS.cols.find(x=>x.id===id);if(!sc)return;const m=document.createElement('div');m.className='modal';m.style.alignItems='center';
+ m.innerHTML=`<div class="in" style="max-width:340px;border-radius:20px;margin:16px"><b>Đổi tên khóa học</b><input id="rn" class="txt" value="${esc(sc.name)}" maxlength="30"><div class="grid"><button class="btn sec" id="rc">Hủy</button><button class="btn" id="ry">Lưu</button></div></div>`;document.body.appendChild(m);
+ m.querySelector('#rc').onclick=()=>m.remove();m.querySelector('#ry').onclick=()=>{const v=m.querySelector('#rn').value.trim();if(!v)return;if(SETS.cols.some(x=>x.id!==id&&x.name.toLowerCase()===v.toLowerCase())){toast('⚠️ Đã có khóa học trùng tên.');return}sc.name=v;saveSets();buildCols();m.remove();library()}}
+function exportCourse(id){const sc=SETS.cols.find(x=>x.id===id);if(!sc)return;const items=sc.items.map(x=>{const o={unit:x.g,no:x.no,word:x.w,reading:x.r,meaning:x.m};if(x.pos)o.pos=x.pos;if(x.d)o.definition_en=x.d;if(x.ex)o.example=x.ex;if(x.exv)o.example_vi=x.exv;return o});
+ try{const b=new Blob([JSON.stringify({name:sc.name,lang:sc.lang||'ja',items},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=sc.name.replace(/[^\w\-]+/g,'_')+'.json';a.click();toast('⬇ Đã xuất '+items.length+' mục')}catch(e){toast('⚠️ Không xuất được file trên thiết bị này.')}}
 /* ===== IMPORT ===== */
-const KW={w:['word','vocab','vocabulary','term','expression','kanji','tu','từ','front','japanese','jp'],r:['reading','kana','furigana','yomi','hiragana','pronunciation','cách đọc','cachdoc'],m:['meaning','meanings','vi','vietnamese','nghia','nghĩa','definition','translation','back','mean','en','english'],g:['unit','group','lesson','level','chapter','section','bai','bài','category'],n:['no','number','id','stt','index','order'],ex:['example','sentence','vidu','ví dụ'],exv:['example_vi','example_meaning','example_translation','vidu_vi','ví dụ nghĩa']};
+const KW={w:['word','vocab','vocabulary','term','expression','kanji','tu','từ','front','japanese','jp'],r:['reading','kana','furigana','yomi','hiragana','pronunciation','cách đọc','cachdoc'],m:['meaning','meanings','vi','vietnamese','nghia','nghĩa','definition','translation','back','mean','en','english'],g:['unit','group','lesson','level','chapter','section','bai','bài','category'],n:['no','number','id','stt','index','order'],p:['pos','part_of_speech','từ loại','tu_loai'],d:['definition_en','def','english_definition','en_definition','oxford_definition'],ex:['example','examples','sentence','vidu','ví dụ'],exv:['example_vi','example_meaning','example_translation','vidu_vi','ví dụ nghĩa']};
 const findKey=(keys,names)=>{for(const n of names){const f=keys.find(k=>k.toLowerCase().trim()===n);if(f)return f}return null};
 function guessName(f){f=String(f||'').replace(/\.json$/i,'');const m=f.match(/(?:^|[^a-z])n([1-5])(?![0-9])/i)||f.match(/mimikara\D*([1-5])/i);if(m)return 'N'+m[1];return f.replace(/[_-]+/g,' ').trim()||'Bộ mới'}
-function parseImport(text,fname){let d=JSON.parse(text),name=null;
- if(!Array.isArray(d)){name=d.name||d.title||null;d=d.items||d.words||d.vocab||d.data||d.cards||null}
+function parseImport(text,fname){let d=JSON.parse(text),name=null,lang=null;
+ if(!Array.isArray(d)){name=d.name||d.title||null;lang=d.lang||d.language||null;d=d.items||d.words||d.vocab||d.data||d.cards||null}
  if(!Array.isArray(d)||!d.length)throw new Error('Không tìm thấy danh sách mục trong file.');
  const keys=Object.keys(d[0]||{}),K={};for(const f in KW)K[f]=findKey(keys,KW[f]);
  if(!K.w||!K.m)throw new Error('Không nhận ra cấu trúc. Mỗi mục cần có "word" (từ) và "meaning" (nghĩa); nên có thêm "reading", "unit", "no".');
- const S2=v=>String(v==null?'':v).trim(),items=[];
- d.forEach((x,i)=>{const w=S2(x[K.w]);if(!w)return;items.push({w,r:(K.r&&S2(x[K.r]))||w,m:S2(x[K.m]),g:(K.g&&S2(x[K.g]))||'Chung',no:K.n&&Number.isFinite(+x[K.n])?+x[K.n]:i+1,ex:K.ex?S2(x[K.ex]):'',exv:K.exv?S2(x[K.exv]):''})});
+ const S2=v=>String(v==null?'':(Array.isArray(v)?v.join('\n'):v)).trim(),items=[];
+ d.forEach((x,i)=>{const w=S2(x[K.w]);if(!w)return;items.push({w,r:(K.r&&S2(x[K.r]))||w,m:S2(x[K.m]),g:(K.g&&S2(x[K.g]))||'Chung',no:K.n&&Number.isFinite(+x[K.n])?+x[K.n]:i+1,ex:K.ex?S2(x[K.ex]):'',exv:K.exv?S2(x[K.exv]):'',pos:K.p?S2(x[K.p]):'',d:K.d?S2(x[K.d]):''})});
  if(!items.length)throw new Error('File không có mục hợp lệ.');
- return{name:S2(name)||guessName(fname),items,groups:[...new Set(items.map(x=>x.g))]}}
+ const cj=items.filter(x=>/[\u3040-\u30ff\u4e00-\u9fff]/.test(x.w)).length;
+ lang=lang?(/^en/i.test(String(lang))?'en':'ja'):(cj/items.length>.3?'ja':'en');
+ return{name:S2(name)||guessName(fname),items,lang,groups:[...new Set(items.map(x=>x.g))]}}
 function doImport(p,name){name=String(name||'').trim()||p.name;let c=SETS.cols.find(x=>x.name.toLowerCase()===name.toLowerCase());const upd=!!c;
  if(!c){c={id:'c'+SETS.slot,name,slot:SETS.slot,next:0,idx:{},items:[]};SETS.slot++;SETS.cols.push(c)}
+ c.lang=p.lang||c.lang||'ja';
  const base=c.slot*100000,used=new Set(),items=[];let added=0;
  p.items.forEach(x=>{const key=x.w+'|'+x.r+'|'+x.m;let k=key,n=0;while(used.has(k)){n++;k=key+'#'+n}used.add(k);let id=c.idx[k];if(id==null){id=base+c.next++;c.idx[k]=id;added++}items.push(Object.assign({id},x))});
- c.items=items;if(!saveSets())return false;DB.cur=c.id;save();buildCols();checkAch();home.sec=null;BF={q:'',gi:-1,gp:-1,s:'all'};GF='all';
- toast('✅ '+(upd?'Đã cập nhật ':'Đã import ')+'<b>'+esc(c.name)+'</b>: '+items.length+' mục'+(upd?' ('+added+' mục mới)':', '+new Set(items.map(x=>x.g)).size+' nhóm'),4500);go('home');return true}
-function importDlg(){const m=document.createElement('div');m.className='modal';m.style.alignItems='center';let parsed=null;
- m.innerHTML=`<div class="in" style="max-width:440px;border-radius:20px;margin:16px"><b style="font-size:17px">＋ Import dữ liệu</b><p class="muted" style="font-size:13px;line-height:1.5">Chọn file JSON danh sách từ vựng (ví dụ N3, N2, N1…). Mỗi mục cần có <b>word</b> (từ) và <b>meaning</b> (nghĩa); nên có thêm <b>reading</b> (cách đọc), <b>unit</b> (nhóm/bài) và <b>no</b> (số thứ tự). Import trùng tên sẽ cập nhật bộ cũ và giữ tiến độ.</p><input type="file" id="ifile" accept=".json,application/json"><div id="iprev" class="muted" style="margin:10px 0;font-size:13px"></div><div id="iname"></div><div class="grid" style="margin-top:8px"><button class="btn sec" id="icn">Hủy</button><button class="btn" id="iok" disabled style="opacity:.5">Import</button></div></div>`;
+ c.items=items;if(!saveSets())return false;save();buildCols();checkAch();home.sec=null;BF={q:'',gi:-1,gp:-1,s:'all'};GF='all';
+ toast('✅ '+(upd?'Đã cập nhật ':'Đã import ')+'<b>'+esc(c.name)+'</b>: '+items.length+' mục'+(upd?' ('+added+' mục mới)':', '+new Set(items.map(x=>x.g)).size+' nhóm'),4500);library();return true}
+function importDlg(preset){const m=document.createElement('div');m.className='modal';m.style.alignItems='center';let parsed=null;
+ m.innerHTML=`<div class="in" style="max-width:440px;border-radius:20px;margin:16px"><b style="font-size:17px">${preset?'↻ Cập nhật khóa học “'+esc(preset)+'”':'＋ Thêm khóa học (Import)'}</b><p class="muted" style="font-size:13px;line-height:1.5">Chọn file JSON danh sách từ vựng (ví dụ N3, N2, N1…). Mỗi mục cần có <b>word</b> (từ) và <b>meaning</b> (nghĩa); nên có thêm <b>reading</b> (cách đọc), <b>unit</b> (nhóm/bài) và <b>no</b> (số thứ tự). Import trùng tên sẽ cập nhật khóa cũ và giữ tiến độ.</p><input type="file" id="ifile" accept=".json,application/json"><textarea id="ipaste" rows="3" placeholder="…hoặc dán nội dung JSON vào đây" style="width:100%;margin-top:8px;padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:13px"></textarea><div id="iprev" class="muted" style="margin:10px 0;font-size:13px"></div><div id="iname"></div><div class="grid" style="margin-top:8px"><button class="btn sec" id="icn">Hủy</button><button class="btn" id="iok" disabled style="opacity:.5">Import</button></div></div>`;
  document.body.appendChild(m);m.querySelector('#icn').onclick=()=>m.remove();
- m.querySelector('#ifile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{parsed=parseImport(r.result,f.name);
+ const handle=(text,fname)=>{const ok=m.querySelector('#iok');try{parsed=parseImport(text,fname);if(preset)parsed.name=preset;
    const ex=SETS.cols.find(x=>x.name.toLowerCase()===parsed.name.toLowerCase());
    m.querySelector('#iprev').innerHTML=`✅ Tìm thấy <b>${parsed.items.length}</b> mục, <b>${parsed.groups.length}</b> nhóm (${esc(parsed.groups.slice(0,4).join(', '))}${parsed.groups.length>4?'…':''}).<br>Ví dụ: <b class="kj">${esc(parsed.items[0].w)}</b> · ${esc(parsed.items[0].r)} · ${esc(parsed.items[0].m)}`;
-   m.querySelector('#iname').innerHTML=`<div class="set" style="border:0"><span>Tên bộ dữ liệu</span><input id="inm" class="txt" style="margin:0;width:55%;padding:8px" value="${esc(parsed.name)}"></div>${ex?'<div class="muted" style="font-size:12px">Đã có bộ cùng tên — sẽ được cập nhật và giữ tiến độ.</div>':''}`;
-   const ok=m.querySelector('#iok');ok.disabled=false;ok.style.opacity=1}catch(err){parsed=null;m.querySelector('#iprev').innerHTML='⚠️ '+esc(err.message||'File không hợp lệ.');m.querySelector('#iname').innerHTML='';const ok=m.querySelector('#iok');ok.disabled=true;ok.style.opacity=.5}};r.readAsText(f)};
- m.querySelector('#iok').onclick=()=>{if(!parsed)return;const nm=(m.querySelector('#inm')||{}).value;if(doImport(parsed,nm))m.remove()}}
-function delSet(id){const c=SETS.cols.find(x=>x.id===id);if(!c)return;askConfirm('Xóa bộ <b>'+esc(c.name)+'</b> cùng toàn bộ tiến độ học của bộ này?',()=>{c.items.forEach(x=>{delete DB.c[x.id];delete DB.qt[x.id]});SETS.cols=SETS.cols.filter(x=>x.id!==id);saveSets();if(DB.cur===id)DB.cur='kanji';save();buildCols();home.sec=null;settings()},'Xóa')}
+   m.querySelector('#iname').innerHTML=`<div class="set" style="border:0"><span>Ngôn ngữ</span><select id="ilang"><option value="ja" ${parsed.lang==='ja'?'selected':''}>Tiếng Nhật</option><option value="en" ${parsed.lang==='en'?'selected':''}>Tiếng Anh</option></select></div><div class="set" style="border:0"><span>Tên khóa học</span><input id="inm" class="txt" style="margin:0;width:55%;padding:8px" value="${esc(parsed.name)}" ${preset?'readonly':''}></div>${ex?'<div class="muted" style="font-size:12px">Đã có khóa cùng tên — sẽ được cập nhật và giữ tiến độ.</div>':''}`;ok.disabled=false;ok.style.opacity=1}
+  catch(err){parsed=null;m.querySelector('#iprev').innerHTML='⚠️ '+esc(err.message||'Nội dung không hợp lệ.');m.querySelector('#iname').innerHTML='';ok.disabled=true;ok.style.opacity=.5}};
+ m.querySelector('#ifile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>handle(r.result,f.name);r.readAsText(f)};
+ m.querySelector('#ipaste').oninput=e=>{const t=e.target.value.trim();if(t)handle(t,'Bộ mới');else{m.querySelector('#iprev').innerHTML='';m.querySelector('#iok').disabled=true}};
+ m.querySelector('#iok').onclick=()=>{if(!parsed)return;const nm=(m.querySelector('#inm')||{}).value;const lg=m.querySelector('#ilang');if(lg)parsed.lang=lg.value;if(doImport(parsed,nm))m.remove()}}
+function delSet(id){const c=SETS.cols.find(x=>x.id===id);if(!c)return;askConfirm('Xóa bộ <b>'+esc(c.name)+'</b> cùng toàn bộ tiến độ học của bộ này?',()=>{c.items.forEach(x=>{delete DB.c[x.id];delete DB.qt[x.id]});SETS.cols=SETS.cols.filter(x=>x.id!==id);saveSets();if(DB.cur===id)DB.cur='kanji';save();buildCols();home.sec=null;library()},'Xóa')}
 /* ===== SETTINGS ===== */
-function settings(){TAB='set';const k=COLS[0];view('⚙️ Cài đặt',`<div class="card">
+function settings(from){settings.lib=from==='lib'?1:(from===undefined?settings.lib:0);TAB='set';const k=COLS[0];view('⚙️ Cài đặt',`<div class="card">
  <div class="set"><span>Mục tiêu điểm mỗi ngày</span><select onchange="DB.s.goal=+this.value;save()">${[[50,'Nhẹ nhàng · 50'],[100,'Bình thường · 100'],[200,'Chăm chỉ · 200'],[400,'Quyết tâm · 400']].map(o=>`<option value="${o[0]}" ${DB.s.goal===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
  <div class="set"><span>Số mục mỗi bài học</span><select onchange="DB.s.lesson=+this.value;save();SEC=null;home.sec=null">${[3,4,5,6,8,10].map(n=>`<option ${DB.s.lesson===n?'selected':''}>${n}</option>`).join('')}</select></div>
- <div class="set"><span>Câu hỏi gõ (Hán Việt / romaji)</span><input type="checkbox" ${DB.s.typing?'checked':''} onchange="DB.s.typing=this.checked?1:0;save()"></div>
+ <div class="set"><span>Giọng đọc tiếng Anh</span><select onchange="DB.s.accent=this.value;save()"><option value="en-US" ${DB.s.accent==='en-US'?'selected':''}>Anh – Mỹ</option><option value="en-GB" ${DB.s.accent==='en-GB'?'selected':''}>Anh – Anh</option></select></div>
+ <div class="set"><span>Tốc độ đọc tiếng Anh</span><select onchange="DB.s.rate=+this.value;save()">${[[.7,'Chậm'],[.9,'Vừa'],[1,'Bình thường']].map(o=>`<option value="${o[0]}" ${DB.s.rate===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+ <div class="set"><span>Câu hỏi gõ (Hán Việt / romaji / chính tả)</span><input type="checkbox" ${DB.s.typing?'checked':''} onchange="DB.s.typing=this.checked?1:0;save()"></div>
  <div class="set"><span>Ẩn mục đã thuộc (qua Kiểm tra nhanh) khỏi bài học</span><input type="checkbox" ${DB.s.hideT?'checked':''} onchange="DB.s.hideT=this.checked?1:0;save();home.sec=null"></div>
  <div class="set"><span>Tự đọc phát âm (giọng Nhật của máy)</span><input type="checkbox" ${DB.s.auto?'checked':''} onchange="DB.s.auto=this.checked?1:0;save()"></div>
  <div class="set"><span>Âm thanh hiệu ứng đúng/sai</span><input type="checkbox" ${DB.s.sfx?'checked':''} onchange="DB.s.sfx=this.checked?1:0;save()"></div>
@@ -459,16 +497,16 @@ function settings(){TAB='set';const k=COLS[0];view('⚙️ Cài đặt',`<div cl
  <div class="set"><span>Thứ tự bài học</span><select onchange="DB.s.ord=this.value;save();home.sec=null">${[['grade','Theo lớp (1→6→S), ít nét trước'],['stroke','Theo số nét (ít → nhiều)'],['group','Theo nhóm nghĩa'],['file','Theo thứ tự trong file']].map(o=>`<option value="${o[0]}" ${DB.s.ord===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
  <div class="set"><span>Chỉ học một nhóm nghĩa</span><select onchange="DB.s.grp=this.value;save();home.sec=null"><option value="">Tất cả nhóm</option>${GROUPS.map(g=>`<option ${DB.s.grp===g?'selected':''}>${esc(g)}</option>`).join('')}</select></div>
  <div class="set"><span>Cấp độ cần học</span><span class="chips" style="margin:0;justify-content:flex-end">${GR.map(g=>`<button class="chip ${DB.s.gr[g]?'on':''}" onclick="DB.s.gr['${g}']=DB.s.gr['${g}']?0:1;if(!Object.values(DB.s.gr).some(x=>x))DB.s.gr['${g}']=1;save();home.sec=null;settings()">${g}</button>`).join('')}</span></div></div>
- <div class="card"><b>Bộ dữ liệu</b><div class="set"><span>🈳 Kanji (có sẵn)</span><span class="muted">${k.ids.length} chữ</span></div>${SETS.cols.map(c=>`<div class="set"><span>📘 ${esc(c.name)}</span><span><span class="muted">${c.items.length} mục</span> <button class="chip" onclick="delSet('${c.id}')">Xóa</button></span></div>`).join('')}<div class="sp"></div><button class="btn sec" onclick="importDlg()">＋ Import bộ dữ liệu (JSON)</button></div>
+ <div class="card"><b>Khóa học</b><p class="muted" style="font-size:13px;line-height:1.5;margin:6px 0">Thêm (import), đổi tên, cập nhật, xuất, đặt lại hoặc xóa các bộ Kanji, N3, N2, N1… tại trang Khóa học.</p><button class="btn sec" onclick="library()">📚 Mở trang Khóa học</button></div>
  <div class="card"><b>Cách hoạt động</b><p class="muted" style="font-size:13px;line-height:1.5">🌰 Học xong 1 bài (đúng 3 lần mỗi mục) → mục được <b>gieo hạt</b>. Mỗi lần <b>tưới cây</b> đúng hạn, cây lớn thêm một bậc: hạt giống → nảy mầm → cây non → cây lớn → nụ hoa → <b>nở hoa</b>. Tưới sai thì cây tụt một bậc. Hạn tưới: 4 giờ, 12 giờ, 1 ngày, 6 ngày, 12 ngày, 48 ngày. Đạt mục tiêu điểm mỗi ngày để giữ chuỗi 🔥; cứ 7 ngày liên tiếp được thưởng 1 ❄️ băng giữ chuỗi. Mỗi bộ dữ liệu (Kanji, N3…) có bài học, vườn và kiểm tra riêng nhưng dùng chung điểm và chuỗi ngày.</p></div>
  <div class="card"><b>Sao lưu tiến độ</b><p class="muted" style="font-size:13px">Tiến độ và dữ liệu import lưu trên trình duyệt của thiết bị này. Hãy xuất file để chuyển máy hoặc phòng khi xóa dữ liệu trình duyệt.</p><div class="grid"><button class="btn sec" onclick="exportP()">⬇ Xuất tất cả</button><button class="btn sec" onclick="$('#imp').click()">⬆ Nhập sao lưu</button></div><input type="file" id="imp" accept=".json" style="display:none" onchange="importP(this.files[0])"></div>
- <div class="card"><button class="btn" style="background:#dc2626" onclick="askConfirm('Xóa toàn bộ tiến độ học? Dữ liệu import được giữ lại. Không thể hoàn tác.',()=>{DB=defaults();save();buildCols();go('home')},'Xóa')">Xóa toàn bộ tiến độ</button></div>
- <p class="muted center" style="font-size:12px">Phiên bản 3 · nhiều bộ dữ liệu · kiểu Memrise</p>`,'',true)}
+ <div class="card"><button class="btn" style="background:#dc2626" onclick="askConfirm('Xóa toàn bộ tiến độ học? Dữ liệu import được giữ lại. Không thể hoàn tác.',()=>{DB=defaults();save();buildCols();settings.lib?library():go('home')},'Xóa')">Xóa toàn bộ tiến độ</button></div>
+ <p class="muted center" style="font-size:12px">Vườn Từ Vựng · phiên bản 5 · kiểu Memrise</p>`,settings.lib?'library()':'',true,!!settings.lib)}
 function exportP(){const b=new Blob([JSON.stringify(Object.assign({},DB,{_sets:SETS}))],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kanji2000-sao-luu.json';a.click()}
 function importP(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.c)throw 0;if(d._sets&&d._sets.cols){SETS=d._sets;saveSets()}delete d._sets;localStorage.setItem(KEY,JSON.stringify(d));DB=load();buildCols();if(!COLS.find(c=>c.id===DB.cur))DB.cur='kanji';toast('✅ Đã nhập sao lưu.');go('home')}catch(e){toast('⚠️ File không hợp lệ.')}};r.readAsText(f)}
 window.addEventListener('error',e=>{if(document.getElementById('errbox'))return;const d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:8px;right:8px;bottom:70px;z-index:99;background:#dc2626;color:#fff;padding:10px 12px;border-radius:12px;font-size:13px';d.textContent='Lỗi: '+(e.message||'không rõ')+' — hãy chụp màn hình dòng này gửi lại.';document.body.appendChild(d)});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!KJ.length){$('#app').innerHTML='<div class="card"><h3>Không tải được dữ liệu Kanji</h3><p>File <b>index.html</b> cần nằm <b>cùng thư mục</b> với file <b>data.js</b> (và các file icon).</p></div>'}
-else{if(!COLS.find(c=>c.id===DB.cur))DB.cur='kanji';checkStreakLoad();home()}
+else{if(!COLS.find(c=>c.id===DB.cur))DB.cur='kanji';checkStreakLoad();library()}
 
 </script></body></html>
